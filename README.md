@@ -14,7 +14,6 @@ Developed by **José Romeiro** and **Rúben Lopes Fonseca** for the *Fundamental
 - [Layer 3: routing](#layer-3-routing)
 - [Services](#services)
 - [Testing](#testing)
-- [Try it yourself](#try-it-yourself)
 - [Security considerations](#security-considerations)
 - [What this project taught](#what-this-project-taught)
 
@@ -24,6 +23,8 @@ Developed by **José Romeiro** and **Rúben Lopes Fonseca** for the *Fundamental
 | :--- | :--- |
 | `static.pkt` | The network with static routing |
 | `dynamic.pkt` | The same network with dynamic routing (RIPv2) |
+
+Open the files with [Cisco Packet Tracer](https://www.netacad.com/cisco-packet-tracer).
 
 ## Highlights
 
@@ -138,23 +139,6 @@ RIPv2 is needed instead of RIPv1 because it announces subnet masks, which VLSM d
 | ARP to another subnet | The reply carries the MAC address of the gateway, not of the destination |
 | DHCP in Lisbon and in Porto | Addresses come from the right pool, directly or through the relay |
 | HTTP from Porto to Lisbon | MAC addresses change along the way, and the TTL drops from 128 to 126 after two routers |
-
-## Try it yourself
-
-1. Install [Cisco Packet Tracer](https://www.netacad.com/cisco-packet-tracer) and open `dynamic.pkt`.
-2. On a PC in Porto, open **Desktop > Command Prompt** and ping a PC in Lisbon.
-3. Delete the fibre link between the Lisbon and Porto routers.
-4. Wait for RIP to update the routes and ping again: the traffic now goes through Faro.
-5. Repeat with `static.pkt` to see the difference.
-
-Useful commands on the switches and routers:
-
-```
-show vlan brief
-show interfaces trunk
-show spanning-tree vlan 10
-show ip route
-```
 
 ## Security considerations
 
